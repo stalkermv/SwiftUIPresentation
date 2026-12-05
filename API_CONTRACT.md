@@ -64,7 +64,7 @@ manifest declares iOS 17+, macOS 14+, tvOS 17+ and watchOS 10+.
 
 ## Compatibility and migration
 
-The following 1.x spellings remain available but are deprecated:
+2.0 removes the following 1.x spellings:
 
 - `PresentationRouter.push(value:)` → `push(_:)`
 - `PresentationRouter.present(value:)` → `present(_:)`
@@ -73,8 +73,8 @@ The following 1.x spellings remain available but are deprecated:
   `PresentationLink(value:method:label:)`
 - `PresentationPath.dismiss(presenting:)` → `dismiss(in:)`
 - `View.presentationAdaptation(_:)` → `presentationHost(_:)` for host
-  selection. The compatibility method now forwards to SwiftUI's native
-  compact-size-class adaptation and no longer selects a host.
+  selection, or SwiftUI's `presentationCompactAdaptation(_:)` for compact
+  size classes
 
 The Boolean `PresentationLink(isPresented:label:)` initializer was removed
 because its 1.0 implementation always terminated at runtime and had no

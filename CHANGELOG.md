@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- The deprecated 1.x spellings. Replace them as follows:
+
+| Removed | Use |
+|---|---|
+| `PresentationRouter.push(value:)` | `push(_:)` |
+| `PresentationRouter.present(value:)` | `present(_:)` |
+| `PresentationLink.PresentationType` | `PresentationMethod` |
+| `PresentationLink(value:presentationType:label:)` | `PresentationLink(value:method:label:)` |
+| `PresentationPath.dismiss(presenting:)` | `dismiss(in:)` |
+| `View.presentationAdaptation(_:)` | `presentationHost(_:)`, or SwiftUI's `presentationCompactAdaptation(_:)` |
+
 ### Fixed
 - `PresentationPath.debugDescription` shows the depth of each navigation stack. It printed `nil` in place of the stack.
 

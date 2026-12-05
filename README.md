@@ -89,10 +89,6 @@ PresentationLink(value: user, method: .stack) {
 }
 ```
 
-The deprecated `presentationAdaptation(_:)` method is retained only as a
-compatibility wrapper for SwiftUI's compact-size-class adaptation. It does not
-select the modal host; use `presentationHost(_:)` for that.
-
 ## Programmatic Navigation
 
 ```swift

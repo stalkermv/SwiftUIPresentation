@@ -115,16 +115,6 @@ public struct PresentationPath: Equatable {
         }
     }
 
-    /// Dismisses the modal that is currently presenting the given value.
-    ///
-    /// - Important: Values are not guaranteed to be unique. Prefer
-    ///   ``dismiss(in:)`` when the namespace is known.
-    @available(*, deprecated, message: "Use dismiss(in:) to dismiss by presentation namespace.")
-    public mutating func dismiss(presenting value: AnyHashable) {
-        guard let match = stack.first(where: { $0.value.item?.value == value }) else { return }
-        clearPresentedItem(in: match.key)
-    }
-
     internal mutating func dismiss(presenting key: PresentationStackKey) {
         guard let match = stack.first(where: { $0.value.item?.id == key }) else { return }
         clearPresentedItem(in: match.key)

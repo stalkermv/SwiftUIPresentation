@@ -148,17 +148,6 @@ extension View {
         modifier(PresentationHostModifier(host: host))
     }
 
-    /// Applies SwiftUI's compact-size-class adaptation to a destination.
-    ///
-    /// Use ``presentationHost(_:)`` when selecting a sheet, popover, or
-    /// full-screen-cover host. This compatibility method is kept for clients
-    /// of the 1.0 API and forwards to SwiftUI's native compact adaptation.
-    @available(*, deprecated, message: "Use presentationHost(_:) for modal host selection.")
-    public func presentationAdaptation(
-        _ adaptation: SwiftUI.PresentationAdaptation
-    ) -> some View {
-        modifier(PresentationCompactAdaptationModifier(adaptation: adaptation))
-    }
 }
 
 private struct PresentationHostModifier: ViewModifier {
@@ -171,13 +160,5 @@ private struct PresentationHostModifier: ViewModifier {
         } else {
             content
         }
-    }
-}
-
-private struct PresentationCompactAdaptationModifier: ViewModifier {
-    let adaptation: SwiftUI.PresentationAdaptation
-
-    func body(content: Content) -> some View {
-        content.presentationCompactAdaptation(adaptation)
     }
 }

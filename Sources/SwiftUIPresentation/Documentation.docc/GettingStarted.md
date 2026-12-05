@@ -67,8 +67,7 @@ Use one destination registration and choose the modal host from the destination:
 ```
 
 On iOS 17 and macOS 14, SwiftUIPresentation falls back to a standard sheet
-host. The older `presentationAdaptation(_:)` compatibility method forwards to
-SwiftUI's compact-size-class adaptation and does not choose the host.
+host.
 
 ## Multiple data types
 

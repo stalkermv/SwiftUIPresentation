@@ -74,10 +74,6 @@ public enum PresentationMethod: Hashable, Sendable {
 /// is present in the view hierarchy.
 public struct PresentationLink<Value: Hashable, Label: View>: View {
 
-    /// The legacy name for ``PresentationMethod``.
-    @available(*, deprecated, renamed: "PresentationMethod")
-    public typealias PresentationType = PresentationMethod
-
     @Environment(\.presentation) private var presentation
 
     private let value: Value
@@ -97,18 +93,6 @@ public struct PresentationLink<Value: Hashable, Label: View>: View {
         self.value = value
         self.method = method
         self.label = label()
-    }
-
-    /// Creates a link using the legacy `presentationType` label.
-    ///
-    /// Prefer ``init(value:method:label:)`` in new code.
-    @available(*, deprecated, message: "Use init(value:method:label:) instead.")
-    public init(
-        value: Value,
-        presentationType: PresentationMethod,
-        @ViewBuilder label: () -> Label
-    ) {
-        self.init(value: value, method: presentationType, label: label)
     }
 
     public var body: some View {

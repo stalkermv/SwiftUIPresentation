@@ -43,30 +43,12 @@ public struct PresentationRouter {
         presentationPath.append(value, namespace: namespace)
     }
 
-    /// Adds a value to the navigation stack.
-    ///
-    /// - Note: This spelling is retained for source compatibility. Prefer
-    ///   ``push(_:)`` in new code.
-    @available(*, deprecated, message: "Use push(_:) instead.")
-    public func push<Value>(value: Value) where Value : Hashable {
-        push(value)
-    }
-
     /// Shows a value as a modal destination.
     ///
     /// The modal displays the registered destination for the value's type.
     /// If a modal is already showing, this method replaces it with the new value.
     public func present<Value>(_ value: Value) where Value : Hashable {
         presentationPath.present(value, over: namespace)
-    }
-
-    /// Shows a value as a modal destination.
-    ///
-    /// - Note: This spelling is retained for source compatibility. Prefer
-    ///   ``present(_:)`` in new code.
-    @available(*, deprecated, message: "Use present(_:) instead.")
-    public func present<Value>(value: Value) where Value : Hashable {
-        present(value)
     }
 
     /// Removes the most recent navigation change in this router's namespace.
@@ -85,18 +67,12 @@ public struct PresentationRouter {
     /// namespace's local modal first; if it has no local modal, dismisses the
     /// modal that hosts the current view.
     public func dismiss() {
-        mutatePath { $0.dismiss(in: namespace) }
+        presentationPath.dismiss(in: namespace)
     }
 
     /// A Boolean value that indicates whether this router's namespace currently
     /// presents a modal destination.
     public var isPresented: Bool {
         presentationPath.isPresented(in: namespace)
-    }
-
-    private func mutatePath(_ body: (inout PresentationPath) -> Void) {
-        var path = presentationPath
-        body(&path)
-        presentationPath = path
     }
 }
