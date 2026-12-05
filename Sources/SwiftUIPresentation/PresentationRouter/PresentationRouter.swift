@@ -1,10 +1,3 @@
-//
-//  PresentationRouter.swift
-//  SwiftUIPresentation
-//
-//  Created by Valeriy Malishevskyi on 05.09.2025.
-//
-
 import SwiftUI
 
 /// An object that provides navigation methods to views in the environment.
@@ -25,11 +18,11 @@ import SwiftUI
 ///             Button("Show Settings") {
 ///                 router?.present(SettingsData())
 ///             }
-///             
+///
 ///             Button("Go Back") {
 ///                 router?.pop()
 ///             }
-///             
+///
 ///             Button("Dismiss Modal") {
 ///                 router?.dismiss()
 ///             }
@@ -41,7 +34,7 @@ import SwiftUI
 public struct PresentationRouter {
     let namespace: PresentationStackNamespace
     @Binding var presentationPath: PresentationPath
-    
+
     /// Adds a value to the navigation stack.
     ///
     /// The new value becomes the top item on the stack and triggers navigation
@@ -58,7 +51,7 @@ public struct PresentationRouter {
     public func push<Value>(value: Value) where Value : Hashable {
         push(value)
     }
-    
+
     /// Shows a value as a modal destination.
     ///
     /// The modal displays the registered destination for the value's type.
@@ -75,7 +68,7 @@ public struct PresentationRouter {
     public func present<Value>(value: Value) where Value : Hashable {
         present(value)
     }
-    
+
     /// Removes the most recent navigation change in this router's namespace.
     ///
     /// If the namespace stack has items, this method removes the top item. If the
@@ -84,7 +77,7 @@ public struct PresentationRouter {
     public func pop() {
         presentationPath.removeLast(from: namespace)
     }
-    
+
     /// Dismisses the presented modal in this router's namespace.
     ///
     /// If no modal is currently showing, this method does nothing.
@@ -94,7 +87,7 @@ public struct PresentationRouter {
     public func dismiss() {
         mutatePath { $0.dismiss(in: namespace) }
     }
-    
+
     /// A Boolean value that indicates whether this router's namespace currently
     /// presents a modal destination.
     public var isPresented: Bool {

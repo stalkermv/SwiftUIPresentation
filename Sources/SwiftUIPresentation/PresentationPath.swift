@@ -1,10 +1,3 @@
-//
-//  PresentationPath.swift
-//  SwiftUIPresentation
-//
-//  Created by Valeriy Malishevskyi on 05.09.2025.
-//
-
 import Foundation
 import SwiftUI
 
@@ -76,7 +69,7 @@ public struct PresentationPath: Equatable {
         container.path.append(element)
         store(container, in: namespace)
     }
-    
+
     /// Shows a value as a modal destination for the specified namespace.
     ///
     /// If a modal is already showing for this namespace, this method replaces it
@@ -92,7 +85,7 @@ public struct PresentationPath: Equatable {
         container.item = PresentationItem(element)
         store(container, in: namespace)
     }
-    
+
     /// Clears the presented item in the given namespace after a UI dismissal.
     ///
     /// The item's complete descendant namespace tree is removed so the next
@@ -193,7 +186,7 @@ public struct PresentationPath: Equatable {
             removeNamespaceTree(for: item.id)
         }
     }
-    
+
     /// Removes the most recent navigation change in the root namespace.
     ///
     /// This is a convenience method that calls `removeLast(from: .root)`.
@@ -203,7 +196,7 @@ public struct PresentationPath: Equatable {
     public mutating func removeLast() {
         removeLast(from: .root)
     }
-    
+
     /// Creates an empty presentation path.
     public init() {}
 }

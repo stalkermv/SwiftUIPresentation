@@ -1,10 +1,3 @@
-//
-//  PresentationStackNamespace.swift
-//  SwiftUIPresentation
-//
-//  Created by Valeriy Malishevskyi on 09.09.2025.
-//
-
 /// A context that isolates navigation state from other contexts.
 ///
 /// Each namespace maintains its own navigation stack and optional sheet item.

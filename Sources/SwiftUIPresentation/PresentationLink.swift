@@ -1,10 +1,3 @@
-//
-//  PresentationLink.swift
-//  SwiftUIPresentation
-//
-//  Created by Valeriy Malishevskyi on 05.09.2025.
-//
-
 import SwiftUI
 
 /// The navigation operation performed by a ``PresentationLink``.
@@ -35,12 +28,12 @@ public enum PresentationMethod: Hashable, Sendable {
 ///         PresentationLink(value: user) {
 ///             Label(user.name, systemImage: "person")
 ///         }
-///         
-///         // Explicit stack navigation  
+///
+///         // Explicit stack navigation
 ///         PresentationLink(value: user, method: .stack) {
 ///             Label("Details", systemImage: "arrow.right")
 ///         }
-///         
+///
 ///         // You can also use native NavigationLink for stack navigation
 ///         NavigationLink(value: user) {
 ///             Label("Navigate", systemImage: "chevron.right")
@@ -84,9 +77,9 @@ public struct PresentationLink<Value: Hashable, Label: View>: View {
     /// The legacy name for ``PresentationMethod``.
     @available(*, deprecated, renamed: "PresentationMethod")
     public typealias PresentationType = PresentationMethod
-    
+
     @Environment(\.presentation) private var presentation
-    
+
     private let value: Value
     private let method: PresentationMethod
     private let label: Label

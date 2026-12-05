@@ -1,10 +1,3 @@
-//
-//  View+PresentationDestination.swift
-//  SwiftUIPresentation
-//
-//  Created by Valeriy Malishevskyi on 05.09.2025.
-//
-
 import SwiftUI
 
 extension View {
@@ -34,4 +27,3 @@ extension View {
             .modifier(PresentationDestinationSheetModifier(data: data, destination: destination))
     }
 }
-

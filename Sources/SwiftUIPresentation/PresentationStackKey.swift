@@ -1,10 +1,3 @@
-//
-//  PresentationStackKey.swift
-//  SwiftUIPresentation
-//
-//  Created by Valeriy Malishevskyi on 09.09.2025.
-//
-
 import Foundation
 
 /// A stable identity for one presented destination and its nested navigation.
