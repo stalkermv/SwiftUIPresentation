@@ -12,9 +12,9 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/stalkermv/SwiftUIHelpers.git", from: "2.0.0-beta.2"),
         // UI inspection & interaction testing (development only)
-        .package(url: "https://github.com/nalexn/ViewInspector.git", from: "0.9.13"),
+        .package(url: "https://github.com/nalexn/ViewInspector.git", from: "0.10.3"),
         // Documentation generation
-        .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0"),
+        .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.4.0"),
     ],
     targets: [
         .target(
