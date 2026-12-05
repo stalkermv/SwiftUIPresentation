@@ -3,6 +3,7 @@ import Testing
 import ViewInspector
 @testable import SwiftUIPresentation
 
+@Suite("PresentationLink")
 @MainActor
 struct PresentationLinkTests {
     @Test("PresentationLink is disabled without a presentation stack")

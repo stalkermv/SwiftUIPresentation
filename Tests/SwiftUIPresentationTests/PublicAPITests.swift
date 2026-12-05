@@ -2,7 +2,8 @@ import SwiftUI
 import Testing
 import SwiftUIPresentation
 
-struct PublicAPIContractTests {
+@Suite("Public API")
+struct PublicAPITests {
     @Test("Value and host APIs compose in SwiftUI")
     @MainActor
     func valueAndHostAPIsCompose() {

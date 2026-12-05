@@ -1,101 +1,57 @@
 import Testing
-import SwiftUI
 @testable import SwiftUIPresentation
 
+@Suite("PresentationRouter")
 @MainActor
 struct PresentationRouterTests {
-    @Test("Router push delegates to path append")
-    func testPushDelegates() {
-        final class Box { var value: PresentationPath; init(_ v: PresentationPath) { value = v } }
-        let box = Box(PresentationPath())
-        let binding = Binding(get: { box.value }, set: { box.value = $0 })
-        let router = PresentationRouter(namespace: .root, presentationPath: binding)
-        router.push("A")
-        #expect(box.value.stack[.root]?.path.count == 1, "Push should append an element to root path")
+    private let box = PathBox()
+
+    private var root: PresentationPath.PresentationContainer? {
+        box.path.stack[.root]
     }
 
-    @Test("Present adds item to specified namespace")
-    func testPresentAddsItemToSpecifiedNamespace() {
-        final class Box { var value: PresentationPath; init(_ v: PresentationPath) { value = v } }
-        let box = Box(PresentationPath())
-        let binding = Binding(get: { box.value }, set: { box.value = $0 })
-        let router = PresentationRouter(namespace: .root, presentationPath: binding)
-        router.present("Modal")
-        #expect(box.value.stack[.root]?.item != nil, "Present should set item in root namespace")
-    }
-
-    @Test("Pop removes last element from router's namespace")
-    func testPopRemovesLastElement() {
-        final class Box { var value: PresentationPath; init(_ v: PresentationPath) { value = v } }
-        let box = Box(PresentationPath())
-        let binding = Binding(get: { box.value }, set: { box.value = $0 })
-        let router = PresentationRouter(namespace: .root, presentationPath: binding)
-
+    @Test("push appends to the router's namespace and pop removes it")
+    func pushAndPop() {
+        let router = box.router()
         router.push("A")
         router.push("B")
-        #expect(box.value.stack[.root]?.path.count == 2, "Router should push two elements")
+        #expect(root?.path.count == 2)
 
         router.pop()
-        #expect(box.value.stack[.root]?.path.count == 1, "Pop should remove last element")
+
+        #expect(root?.path.count == 1)
     }
 
-    @Test("Pop dismisses sheet when stack empty")
-    func testPopDismissesSheetWhenStackEmpty() {
-        final class Box { var value: PresentationPath; init(_ v: PresentationPath) { value = v } }
-        let box = Box(PresentationPath())
-        let binding = Binding(get: { box.value }, set: { box.value = $0 })
-        let router = PresentationRouter(namespace: .root, presentationPath: binding)
-
+    @Test("present shows a modal and pop closes it when the stack is empty")
+    func presentAndPop() {
+        let router = box.router()
         router.present("Modal")
-        #expect(box.value.stack[.root]?.item != nil, "Modal should be presented")
+        #expect(router.isPresented)
 
         router.pop()
-        #expect(box.value.stack[.root]?.item == nil, "Pop should dismiss sheet when stack empty")
+
+        #expect(!router.isPresented)
     }
 
-    @Test("Dismiss removes presented sheet")
-    func testDismissRemovesPresentedSheet() {
-        final class Box { var value: PresentationPath; init(_ v: PresentationPath) { value = v } }
-        let box = Box(PresentationPath())
-        let binding = Binding(get: { box.value }, set: { box.value = $0 })
-        let router = PresentationRouter(namespace: .root, presentationPath: binding)
-
-        router.present("Modal")
-        #expect(box.value.stack[.root]?.item != nil, "Modal should be presented")
-
-        router.dismiss()
-        #expect(box.value.stack[.root]?.item == nil, "Dismiss should remove presented sheet")
-    }
-
-    @Test("Dismiss does not affect navigation stack")
-    func testDismissDoesNotAffectStack() {
-        final class Box { var value: PresentationPath; init(_ v: PresentationPath) { value = v } }
-        let box = Box(PresentationPath())
-        let binding = Binding(get: { box.value }, set: { box.value = $0 })
-        let router = PresentationRouter(namespace: .root, presentationPath: binding)
-
+    @Test("dismiss closes the modal and keeps the stack")
+    func dismiss() {
+        let router = box.router()
         router.push("A")
         router.present("Modal")
-        #expect(box.value.stack[.root]?.path.count == 1, "Stack should have one element")
-        #expect(box.value.stack[.root]?.item != nil, "Modal should be presented")
 
         router.dismiss()
-        #expect(box.value.stack[.root]?.path.count == 1, "Stack should remain unchanged")
-        #expect(box.value.stack[.root]?.item == nil, "Modal should be dismissed")
+
+        #expect(root?.item == nil)
+        #expect(root?.path.count == 1)
     }
 
-    @Test("Dismiss from child namespace closes sheet hosted by root")
-    func testDismissFromChildNamespaceClosesSheet() throws {
-        final class Box { var value: PresentationPath; init(_ v: PresentationPath) { value = v } }
-        let box = Box(PresentationPath())
-        box.value.present("Sheet", over: .root)
-        #expect(box.value.stack[.root]?.item != nil, "Root should have presented sheet")
+    @Test("dismiss from inside a sheet closes that sheet")
+    func dismissFromSheet() throws {
+        box.router().present("Sheet")
+        let key = try #require(root?.item?.id)
 
-        let binding = Binding(get: { box.value }, set: { box.value = $0 })
-        let childKey = try #require(box.value.stack[.root]?.item?.id)
-        let router = PresentationRouter(namespace: .child(childKey), presentationPath: binding)
-        router.dismiss()
+        box.router(in: .child(key)).dismiss()
 
-        #expect(box.value.stack[.root]?.item == nil, "Dismiss from inside sheet should clear root item")
+        #expect(box.path.isEmpty)
     }
 }
