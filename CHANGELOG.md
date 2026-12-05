@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `PresentationPath.debugDescription` shows the depth of each navigation stack. It printed `nil` in place of the stack.
+
 ### Documentation
 - Destinations are registered per stack: inside an embedded sheet stack, repeat `presentationDestination` before `embedInPresentation()`. The environment router read in a destination belongs to the parent stack
 

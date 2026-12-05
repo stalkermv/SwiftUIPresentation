@@ -202,15 +202,14 @@ public struct PresentationPath: Equatable {
 }
 
 extension PresentationPath: CustomDebugStringConvertible {
-    /// A textual snapshot of all namespaces, their navigation stacks, and
-    /// currently presented items.
+    /// One line per namespace with the depth of its navigation stack and its
+    /// presented item. `NavigationPath` does not expose the pushed values.
     public var debugDescription: String {
         stack
             .sorted { String(describing: $0.key) < String(describing: $1.key) }
             .map { namespace, container in
-            let pathDescription = container.path.codable.debugDescription
-            let itemDescription = container.item.map { "\($0.value)" } ?? "nil"
-            return "Namespace: \(namespace), Path: [\(pathDescription)], Item: \(itemDescription)"
+                let item = container.item.map { "\($0.value.base)" } ?? "nil"
+                return "Namespace: \(namespace), Path count: \(container.path.count), Item: \(item)"
             }
             .joined(separator: "\n")
     }
