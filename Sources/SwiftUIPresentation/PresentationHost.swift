@@ -6,6 +6,6 @@ public enum PresentationHost: Hashable, Sendable {
     case popover
     /// Presents the destination as a full-screen cover on iOS.
     ///
-    /// On macOS and older runtimes this host falls back to a sheet.
+    /// On other platforms and on older runtimes this host falls back to a sheet.
     case fullScreenCover
 }

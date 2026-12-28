@@ -20,7 +20,7 @@ Add `SwiftUIPresentation` to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/stalkermv/SwiftUIPresentation.git", from: "2.0.0-beta.1")
+    .package(url: "https://github.com/stalkermv/SwiftUIPresentation.git", from: "2.0.0-beta.2")
 ],
 targets: [
     .target(
@@ -153,13 +153,6 @@ Release tags follow plain semver without a `v` prefix, for example `1.0.0`.
 
 `SwiftUIPresentation` is published as a source-only Swift Package. This
 repository doesn't ship XCFramework or other binary artifacts.
-
-The repository is being prepared for:
-
-- `swift build` and `swift test` validation
-- iOS and macOS compile checks
-- DocC validation and GitHub Pages deployment
-- source release automation on semver tags
 
 ## License
 

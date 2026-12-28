@@ -82,7 +82,7 @@ jobs:
           body: |
             # SwiftUIPresentation ${{ github.ref_name }}
 
-            Unified SwiftUI navigation for iOS and macOS with stack and modal flows backed by a single testable path.
+            Unified SwiftUI navigation for iOS, macOS, tvOS and watchOS with stack and modal flows backed by a single testable path.
 
             ## Installation
 
@@ -95,7 +95,7 @@ jobs:
             ## Documentation
 
             - DocC: https://stalkermv.github.io/SwiftUIPresentation/
-            - Changelog: https://github.com/stalkermv/SwiftUIPresentation/blob/main/CHANGELOG.md
+            - Changelog: https://github.com/stalkermv/SwiftUIPresentation/blob/${{ github.ref_name }}/CHANGELOG.md
 
             ## Highlights
 

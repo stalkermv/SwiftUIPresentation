@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0-beta.2] - 2026-12-28
+
 ### Removed
 - The deprecated 1.x spellings. Replace them as follows:
 
@@ -16,14 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | `PresentationRouter.present(value:)` | `present(_:)` |
 | `PresentationLink.PresentationType` | `PresentationMethod` |
 | `PresentationLink(value:presentationType:label:)` | `PresentationLink(value:method:label:)` |
-| `PresentationPath.dismiss(presenting:)` | `dismiss(in:)` |
+| `PresentationPath.dismiss(presenting:)` | `PresentationPath.dismiss()` for the root modal, `PresentationRouter.dismiss()` inside a nested one |
 | `View.presentationAdaptation(_:)` | `presentationHost(_:)`, or SwiftUI's `presentationCompactAdaptation(_:)` |
+
+`dismiss(presenting:)` found a modal by its value, at any depth. There is no direct replacement: `PresentationPath.dismiss()` closes the root modal together with everything it presents, so close a nested modal from inside it.
 
 ### Fixed
 - `PresentationPath.debugDescription` shows the depth of each navigation stack. It printed `nil` in place of the stack.
 
 ### Documentation
 - Destinations are registered per stack: inside an embedded sheet stack, repeat `presentationDestination` before `embedInPresentation()`. The environment router read in a destination belongs to the parent stack
+- Guides state that a sheet needs `embedInPresentation()` to get its own navigation stack
 
 ## [2.0.0-beta.1] - 2026-11-24
 

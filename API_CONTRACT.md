@@ -1,7 +1,7 @@
 # SwiftUIPresentation API contract
 
-This document describes the supported behavior of the package and the
-intentional API cleanup planned for the next release.
+This document describes the supported behavior of the package and the API
+changes from 1.x to 2.0.
 
 ## State model
 
@@ -71,7 +71,9 @@ manifest declares iOS 17+, macOS 14+, tvOS 17+ and watchOS 10+.
 - `PresentationLink.PresentationType` → `PresentationMethod`
 - `PresentationLink(value:presentationType:label:)` →
   `PresentationLink(value:method:label:)`
-- `PresentationPath.dismiss(presenting:)` → `dismiss(in:)`
+- `PresentationPath.dismiss(presenting:)` → `PresentationPath.dismiss()` for the
+  root modal, or `PresentationRouter.dismiss()` inside a nested one. Modals are
+  no longer dismissed by value
 - `View.presentationAdaptation(_:)` → `presentationHost(_:)` for host
   selection, or SwiftUI's `presentationCompactAdaptation(_:)` for compact
   size classes
@@ -81,6 +83,5 @@ because its 1.0 implementation always terminated at runtime and had no
 destination value to register. Use a value-based link or `PresentationPath`
 instead.
 
-Because the cleanup removes that initializer and the unsound `Sendable`
-conformance from `PresentationPath`, the next tagged release should be a
-major version (2.0.0). No release or push is implied by this document.
+`PresentationPath` no longer conforms to `Sendable`, because it stores SwiftUI
+navigation state and type-erased values.

@@ -21,9 +21,11 @@ path.removeLast()
 
 ## Namespaces
 
-When you show a sheet, it automatically gets its own navigation context (child
-namespace). This means navigation inside the sheet doesn't interfere with the
-navigation that's underneath it.
+Every sheet you show gets its own child namespace. Apply `embedInPresentation()`
+to the destination to give the sheet a navigation stack in that namespace, so
+that navigation inside the sheet doesn't interfere with the navigation that's
+underneath it. Without it, the sheet has no stack of its own and the environment
+router still acts on the parent stack.
 
 ```
 Root namespace: [Home, UserList]

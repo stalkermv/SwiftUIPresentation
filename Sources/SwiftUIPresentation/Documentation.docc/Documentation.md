@@ -1,7 +1,7 @@
 # ``SwiftUIPresentation``
 
-Create iOS and macOS navigation flows that combine stack pushes and modal presentations
-without splitting state across multiple APIs.
+Create navigation flows for iOS, macOS, tvOS and watchOS that combine stack pushes
+and modal presentations without splitting state across multiple APIs.
 
 ## Overview
 
@@ -45,7 +45,7 @@ PresentationStack(path: $path) {
 * **Destination reuse**: Register a destination once and reuse it for different presentation styles
 * **Modal host selection**: Keep `PresentationLink(value:)` unchanged and choose the host from the destination
 * **Default sheet behavior**: Present values with a single link by default
-* **Nested flows**: Sheets automatically get isolated navigation contexts
+* **Nested flows**: `embedInPresentation()` gives a sheet its own isolated navigation stack
 * **Testable navigation**: Programmatic control through value-based APIs
 * **Namespace isolation**: Each navigation context maintains independent state
 

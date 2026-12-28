@@ -45,11 +45,15 @@ swift package --allow-writing-to-directory "$DOCS_DIR" \
   --transform-for-static-hosting \
   --hosting-base-path SwiftUIPresentation
 
-# Compile both supported Apple targets from a clean package checkout
+# Compile the supported Apple platforms from a clean package checkout
 xcodebuild -scheme SwiftUIPresentation \
   -destination "generic/platform=iOS Simulator" build
 xcodebuild -scheme SwiftUIPresentation \
   -destination "generic/platform=macOS" build
+xcodebuild -scheme SwiftUIPresentation \
+  -destination "generic/platform=tvOS Simulator" build
+xcodebuild -scheme SwiftUIPresentation \
+  -destination "generic/platform=watchOS Simulator" build
 ```
 
 ### Code Guidelines
