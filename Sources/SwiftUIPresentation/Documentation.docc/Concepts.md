@@ -21,9 +21,11 @@ path.removeLast()
 
 ## Namespaces
 
-When you show a sheet, it automatically gets its own navigation context (child
-namespace). This means navigation inside the sheet doesn't interfere with the
-navigation that's underneath it.
+Every sheet you show gets its own child namespace. Apply `embedInPresentation()`
+to the destination to give the sheet a navigation stack in that namespace, so
+that navigation inside the sheet doesn't interfere with the navigation that's
+underneath it. Without it, the sheet has no stack of its own and the environment
+router still acts on the parent stack.
 
 ```
 Root namespace: [Home, UserList]
@@ -40,7 +42,7 @@ destinations once and navigate by presenting values:
 // Register what to show for each type
 .presentationDestination(for: User.self) { user in
     UserProfile(user: user)
-        .presentationAdaptation(.fullScreenCover)
+        .presentationHost(.fullScreenCover)
 }
 
 // Navigate by presenting values
@@ -57,7 +59,7 @@ view trigger navigation without prop drilling:
 @Environment(\.presentation) private var router
 
 Button("Settings") {
-    router?.present(value: SettingsData())
+    router?.present(SettingsData())
 }
 ```
 
