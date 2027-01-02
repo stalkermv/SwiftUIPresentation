@@ -49,7 +49,7 @@ private struct PresentationAdaptiveDestinationHost: View {
     let value: PresentationDestinationSheetPreferenceKey.Value
 
     var body: some View {
-        Group(subviews: root) { subviews in
+        Group(subviews: root.environment(\.isProbingPresentationHost, true)) { subviews in
             let style = subviews.first?.containerValues.swiftUIPresentationHost ?? .sheet
             PresentationModalHostView(
                 path: $path,
@@ -131,6 +131,10 @@ private struct PresentationDestinationContent: View {
                 .id(item.id)
         }
     }
+}
+
+extension EnvironmentValues {
+    @Entry var isProbingPresentationHost = false
 }
 
 @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)

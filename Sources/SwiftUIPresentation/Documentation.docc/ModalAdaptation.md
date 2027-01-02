@@ -35,6 +35,9 @@ PresentationLink(value: user) {
 }
 ```
 
+You can place `presentationHost(_:)` before or after `embedInPresentation()`.
+When it is applied twice, the inner modifier, closer to the view, wins.
+
 ## Switch only the trigger
 
 Use the same destination as a push when needed:

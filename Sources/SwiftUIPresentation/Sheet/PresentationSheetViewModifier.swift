@@ -35,11 +35,16 @@ extension View {
 }
 
 struct PresentationContainerViewModifier : ViewModifier {
+    @Environment(\.isProbingPresentationHost) private var isProbingPresentationHost
     @Environment(\.presentationStackNamespace) private var namespace
     @Environment(\.presentation) private var presentation
 
     func body(content: Content) -> some View {
-        if let presentation, namespace != .root {
+        if isProbingPresentationHost {
+            content
+            // Carries the host when the content is empty.
+            Color.clear
+        } else if let presentation, namespace != .root {
             PresentationStack(
                 namespace: namespace,
                 path: .binding(presentation.$presentationPath),

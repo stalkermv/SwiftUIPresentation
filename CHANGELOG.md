@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `presentationHost(_:)` works before `embedInPresentation()` too. The host was lost there, and the destination opened as a sheet.
+
+### Changed
+- When `presentationHost(_:)` is set both before and after `embedInPresentation()`, the inner host applies, as it does without `embedInPresentation()`. The outer one applied in `2.0.0-beta.2`.
+
 ## [2.0.0-beta.2] - 2026-12-28
 
 ### Removed
